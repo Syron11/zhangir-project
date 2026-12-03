@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.DS_Store
+*.tsbuildinfo
+research/*
+!research/SOURCE_REVIEW.md
+.test-build-*/
