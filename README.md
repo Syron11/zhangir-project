@@ -2,6 +2,10 @@
 
 A complete React + TypeScript educational website for university learners in Kazakhstan, aged 18–22, at B1–B2. Six modules connect linguistic form, cultural interpretation and practical communication. All learning interactions run in the browser without a backend, paid service or API key.
 
+**Website:** https://syron11.github.io/zhangir-project/
+
+**Repository:** https://github.com/Syron11/zhangir-project
+
 ## Run locally
 
 Use Node.js 24.15+ (recommended) or 22.22.2+ and npm. The package engine field records the supported release ranges; the development checks were run with Node 24.18.0.
@@ -47,12 +51,19 @@ Storage is specific to this browser profile and site origin. Clearing browser da
 
 The Vite configuration uses `base: './'`. Hash-based navigation (`#/module/1`) allows refreshes and deep links on GitHub Pages without server rewrites.
 
-1. Create a GitHub repository and push this project, excluding `node_modules/` and `dist/`.
-2. Under **Settings → Pages → Build and deployment**, choose **GitHub Actions**.
-3. The included `.github/workflows/deploy.yml` installs dependencies, runs tests and the production build, then publishes `dist/` on pushes to `main`. It can also be run manually.
-4. Use the Pages URL reported by GitHub. No secrets or environment variables are required.
+The project is connected to `Syron11/zhangir-project`, and Pages is configured to use **GitHub Actions**. The included `.github/workflows/deploy.yml` installs dependencies, runs tests and the production build, then publishes `dist/` on pushes to `main`. It can also be run manually from the repository’s Actions tab. No secrets or environment variables are required.
 
-You can also upload `dist/` to any static host. This delivery is prepared locally; no remote repository or hosting account has been changed.
+To publish updates after editing:
+
+```sh
+git add .
+git commit -m "Update Beyond Words"
+git push
+```
+
+Check the **Deploy Beyond Words to GitHub Pages** run under Actions for its result. For a fork or another repository, enable Pages with GitHub Actions in that repository’s Settings.
+
+You can also upload `dist/` to any static host. Private lecture files, installed dependencies and temporary test output are excluded from Git.
 
 ## Project structure
 
