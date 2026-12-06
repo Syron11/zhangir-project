@@ -1,4 +1,5 @@
 import type { Module } from "../content";
+import { ModuleResources, SituationTeachingNotes } from "./Pragmatics";
 import { Tag, LinkOut } from "./ui";
 
 export function Rubric({ compact = false }: { compact?: boolean }) {
@@ -96,6 +97,11 @@ export function TeacherNotes({ m }: { m: Module }) {
         module input before activities; sources need internet, while the
         supplied extracts are included in the site.
       </p>
+      <p>
+        The expanded module includes a 60-minute practical extension. Plan two
+        lessons or select cases for a focused seminar; do not rush all examples
+        into the original single-session plan.
+      </p>
       <h3>Lesson sequence</h3>
       <ol>
         {m.teacher.map((s) => (
@@ -130,6 +136,7 @@ export function TeacherNotes({ m }: { m: Module }) {
           </ul>
         </details>
       ))}
+      <SituationTeachingNotes m={m} />
       <h3>Objective answer key</h3>
       <ol>
         {m.quiz.map((q) => (
@@ -156,6 +163,7 @@ export function TeacherNotes({ m }: { m: Module }) {
         evaluate those steps, rather than equating page completion with
         competence.
       </p>
+      <ModuleResources m={m} />
       <div className="inline-sources">
         {m.refs.map((id) => (
           <LinkOut key={id} id={id} />

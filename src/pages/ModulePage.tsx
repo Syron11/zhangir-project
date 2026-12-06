@@ -12,8 +12,9 @@ import {
 } from "lucide-react";
 import { modules, sourceById } from "../content";
 import type { Module } from "../content";
-import { emptyModule, readyToComplete } from "../progress";
+import { emptyModule, readyToComplete, requiredAnswerKeys } from "../progress";
 import type { ModuleProgress } from "../progress";
+import { SituationExplorer, ModuleResources } from "../components/Pragmatics";
 import { ModuleArt } from "../components/Visuals";
 import { Blocks, LinkOut, SavedAnswer, Tag } from "../components/ui";
 import { Rubric, TeacherNotes } from "../components/TeacherNotes";
@@ -51,13 +52,7 @@ export function ModulePage({
   }, [teacher, tab]);
   const setAnswer = (key: string, value: string) =>
     update((old) => ({ ...old, answers: { ...old.answers, [key]: value } }));
-  const required = [
-    "activity-0",
-    "activity-1",
-    "activity-2",
-    "assessment",
-    "reflection",
-  ];
+  const required = requiredAnswerKeys(m.activities.length);
   const answerCount = required.filter(
     (k) => (p.answers[k] || "").trim().length >= 20,
   ).length;
@@ -65,12 +60,15 @@ export function ModulePage({
   const ready = readyToComplete(
     p,
     m.quiz.map((q) => q.answer),
+    m.activities.length,
   );
   const tabs = [
     ["overview", "Start here"],
     ["source", "Read & decode"],
+    ["situations", "Situations & choices"],
     ["practice", "Activities"],
     ["reflect", "Assessment & reflection"],
+    ["resources", "Module resources"],
     ...(teacher ? [["teacher", "Teacher notes"]] : []),
   ];
   const changeTab = (value: string) => {
@@ -97,7 +95,8 @@ export function ModulePage({
             </Tag>
             <Tag>B1–B2</Tag>
             <Tag>
-              <PenLine size={14} />3 activities
+              <PenLine size={14} />
+              {m.activities.length} activities
             </Tag>
             {p.complete && (
               <Tag>
@@ -111,6 +110,13 @@ export function ModulePage({
           <ModuleArt id={m.id} />
         </div>
       </div>
+      {p.answers["activity-0"] && !p.answers["activity-3"] && (
+        <p className="saved-work-note">
+          Your earlier responses are retained. This expanded module now includes
+          six activities; complete the new practical tasks before marking the
+          module complete again.
+        </p>
+      )}
       <div className="module-tabs" role="tablist" aria-label="Module sections">
         {tabs.map(([id, label], i) => (
           <button
@@ -219,6 +225,14 @@ export function ModulePage({
                 </button>
               </>
             )}
+            {tab === "situations" && (
+              <SituationExplorer
+                m={m}
+                answers={p.answers}
+                setAnswer={setAnswer}
+              />
+            )}
+            {tab === "resources" && <ModuleResources m={m} />}
             {tab === "practice" && (
               <>
                 <div className="section-intro">
@@ -252,6 +266,31 @@ export function ModulePage({
                       </span>
                     </div>
                     <p>{a.prompt}</p>
+                    {a.roles && (
+                      <div className="role-cards">
+                        {a.roles.map((r) => (
+                          <div key={r.role}>
+                            <h4>{r.role}</h4>
+                            <p>{r.brief}</p>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                    {a.steps && (
+                      <ol className="practical-steps">
+                        {a.steps.map((step) => (
+                          <li key={step}>{step}</li>
+                        ))}
+                      </ol>
+                    )}
+                    {i >= 3 && (
+                      <button
+                        className="subtle-link"
+                        onClick={() => changeTab("situations")}
+                      >
+                        Open this module’s situation explorer
+                      </button>
+                    )}
                     {a.pre && (
                       <ol className="reading-stages">
                         <li>
@@ -412,15 +451,15 @@ export function ModulePage({
                 <section className="content-panel completion-panel">
                   <h3>Ready to close this module?</h3>
                   <p>
-                    Complete all 3 activities, the assessment and reflection (at
-                    least 20 characters each), and answer the 3 objective
-                    questions correctly. Then mark your learning complete after
-                    reviewing your writing.
+                    Complete all {m.activities.length} activities, the
+                    assessment and reflection (at least 20 characters each), and
+                    answer the 3 objective questions correctly. Then mark your
+                    learning complete after reviewing your writing.
                   </p>
                   <p>
                     <strong>
-                      {answerCount}/5 written responses recorded · {score}/3
-                      objective answers correct
+                      {answerCount}/{required.length} written responses recorded
+                      · {score}/3 objective answers correct
                     </strong>
                   </p>
                   <button
@@ -462,10 +501,15 @@ export function ModulePage({
             ))}
             <div className="companion-progress">
               <span>
-                Written work <strong>{answerCount}/5</strong>
+                Written work{" "}
+                <strong>
+                  {answerCount}/{required.length}
+                </strong>
               </span>
               <div className="thin-progress">
-                <span style={{ width: `${(answerCount / 5) * 100}%` }} />
+                <span
+                  style={{ width: `${(answerCount / required.length) * 100}%` }}
+                />
               </div>
               <span>
                 Knowledge check <strong>{score}/3</strong>

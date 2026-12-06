@@ -1,3 +1,7 @@
+import { expandModule } from "./data/moduleExtensions.ts";
+import { additionalSources } from "./data/learningResources.ts";
+import type { ResourceGuide } from "./data/learningResources.ts";
+import type { Situation, WorkedExample } from "./data/pragmatics.ts";
 export type Source = {
   id: string;
   organisation: string;
@@ -178,9 +182,10 @@ export const sources: Source[] = [
     year: "2020",
     use: "Action-oriented learning, mediation and pluricultural competence.",
   },
+  ...additionalSources,
 ];
 export const sourceById = (id: string) => sources.find((s) => s.id === id)!;
-export type Input = { title: string; text: string };
+export type Input = { title: string; text: string; examples?: WorkedExample[] };
 export type Activity = {
   title: string;
   kind: string;
@@ -194,6 +199,8 @@ export type Activity = {
   post?: string;
   sample: string;
   criteria: string[];
+  roles?: { role: string; brief: string }[];
+  steps?: string[];
 };
 export type Quiz = {
   question: string;
@@ -227,8 +234,10 @@ export type Module = {
   methods: string[];
   refs: string[];
   teacher: string[];
+  situations: Situation[];
+  resourceGuides: ResourceGuide[];
 };
-export const modules: Module[] = [
+const coreModules: Omit<Module, "situations" | "resourceGuides">[] = [
   {
     id: 1,
     title: "Cultural Concepts and the Linguistic Worldview",
@@ -1321,6 +1330,8 @@ export const modules: Module[] = [
     ],
   },
 ];
+export const modules: Module[] = coreModules.map(expandModule);
+
 export const glossary: [string, string][] = [
   [
     "Anthropocentric approach",

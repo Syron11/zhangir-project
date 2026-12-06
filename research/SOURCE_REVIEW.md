@@ -59,3 +59,11 @@ Additional checks used primary institutional sources and the original reference 
 - The illustrative workshop data are explicitly invented teaching data, not participant results.
 - Previous assignments were unavailable; originality against them cannot be fully verified.
 - Published micro-extracts stay within 25 words per source page. Adaptations and source-based explanations are limited and attributed; full source documents are not redistributed.
+
+## Practical-content and resources expansion — 6 December 2026
+
+The user requested more practical pragmatics, specific examples with explanations in every module, context-dependent professor communication, and more relevant resources. The implementation adds 40 original hypothetical cases and 18 practical tasks, raising the total to 36. Existing authentic extracts remain labelled and unchanged; new dialogues are not represented as real quotations or observed student behaviour.
+
+New supporting sources were verified from their original publishers: Repair Café International (About and FAQ), the National Archives (Government posters teaching PDF), NASA (JSC Mission Control Center), W3C WAI (Understanding SC 1.4.1), Stanford CTL (Making the Most of Office Hours), Purdue OWL (Email Etiquette), Manchester Academic Phrasebank (Being critical), and George Mason Writing Center (Sending Email to Faculty and Administrators). The exact URLs and task-specific uses are in src/data/learningResources.ts.
+
+The resources supply contextual background and professional-writing guidance. They do not establish a local university’s extension procedure or individual professor’s preference. Cases explicitly check consent, context and institutional process instead of presenting one wording as universally polite. Each case has a changed-context variant; the bank covers common and difficult interactions without claiming to enumerate every possible human situation.

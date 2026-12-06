@@ -7,9 +7,9 @@ import {
   readyToComplete,
 } from "../src/progress.ts";
 import { modules, sources } from "../src/content.ts";
-test("the course includes six complete modules, 18 varied activities and sourced adaptations", () => {
+test("the course includes six expanded modules, 36 varied activities and sourced adaptations", () => {
   assert.equal(modules.length, 6);
-  assert.equal(modules.flatMap((m) => m.activities).length, 18);
+  assert.equal(modules.flatMap((m) => m.activities).length, 36);
   assert.ok(
     new Set(modules.flatMap((m) => m.activities.map((a) => a.kind))).size >= 10,
   );
@@ -25,7 +25,15 @@ test("the course includes six complete modules, 18 varied activities and sourced
       "refs",
     ])
       assert.ok(m[key].length >= 1, `${m.id}: ${key}`);
-    assert.equal(m.activities.length, 3);
+    assert.equal(m.activities.length, 6);
+    assert.ok(m.situations.length >= 6);
+    assert.ok(m.resourceGuides.length >= 4);
+    for (const g of m.resourceGuides)
+      assert.ok(sources.some((s) => s.id === g.sourceId));
+    for (const section of ["input", "decode", "comparison"])
+      for (const block of m[section]) assert.ok(block.examples.length >= 2);
+    for (const task of m.activities.slice(3))
+      assert.ok(task.roles.length >= 2 && task.steps.length >= 3);
     assert.equal(m.quiz.length, 3);
     assert.ok(m.quote.split(/\s+/).length <= 25, `${m.id}: copyright limit`);
     assert.ok(sources.some((s) => s.id === m.sourceId));
@@ -102,4 +110,26 @@ test("completion requires all writing and all correct objective responses", () =
   assert.equal(readyToComplete(p, key), true);
   p.answers.reflection = "  ";
   assert.equal(readyToComplete(p, key), false);
+});
+
+test("expanded completion preserves old writing but requires all six tasks", () => {
+  const p = emptyModule();
+  for (const key of [
+    "activity-0",
+    "activity-1",
+    "activity-2",
+    "assessment",
+    "reflection",
+  ])
+    p.answers[key] = "A thoughtful existing response with contextual evidence.";
+  p.quiz = { 0: 1, 1: 2, 2: 0 };
+  p.complete = true;
+  assert.equal(readyToComplete(p, [1, 2, 0], 6), false);
+  assert.ok(p.answers["activity-0"].includes("existing"));
+  for (let i = 3; i < 6; i++)
+    p.answers[`activity-${i}`] =
+      "A new practical exchange and its contextual justification.";
+  assert.equal(readyToComplete(p, [1, 2, 0], 6), true);
+  p.answers["activity-5"] = "";
+  assert.equal(readyToComplete(p, [1, 2, 0], 6), false);
 });

@@ -28,7 +28,10 @@ The production output is `dist/`. `npm run build` runs TypeScript checks before 
 ## What is included
 
 - Home, Methodology, six fully developed modules, searchable Glossary, Teacher Resources and References.
-- 18 original activities, 18 automatically checked objective questions, six written assessments and six reflections.
+- 36 original activities (six per module), 18 automatically checked objective questions, six written assessments and six reflections.
+- 40 situation-specific pragmatic cases, including ten professor-contact cases, with response choices, follow-up turns, explanations and changed-context versions.
+- Two additional worked examples in every input, decoding and comparison subsection.
+- Guided resources for every module, stating purpose, reading focus, linked task and source limitations.
 - A short authentic extract and side-by-side B1–B2 adaptation in every module, with source attribution and explicit adaptation decisions.
 - A repair concept map with learner extension, cultural decoding cards, colour-context selector, branching rehearsal dialogue and academic claim builder.
 - Automatic browser-local writing and quiz storage, module completion, per-module reset and teacher-mode preference.
@@ -41,7 +44,9 @@ The production output is `dist/`. `npm run build` runs TypeScript checks before 
 
 The app stores `beyond-words:v1` in LocalStorage. Each module stores activity writing, assessment, reflection, quiz selections and a completion flag; teacher mode is stored at course level. Written work is never automatically marked for academic quality.
 
-Completion requires all three activity responses, assessment and reflection to contain at least 20 non-whitespace characters each, plus correct answers to the three objective questions. The learner then self-marks the module after reviewing the samples and criteria. This is a record of self-review, **not a teacher grade or evidence of mastered competence**. Editing a required response below that minimum or changing a correct quiz choice removes completion.
+Completion requires all six activity responses, assessment and reflection to contain at least 20 non-whitespace characters each, plus correct answers to the three objective questions. The learner then self-marks the module after reviewing the samples and criteria. This is a record of self-review, **not a teacher grade or evidence of mastered competence**. Editing a required response below that minimum or changing a correct quiz choice removes completion.
+
+Earlier writing and quiz choices are retained after the module expansion. Previously complete modules reopen if the three new practical responses are missing; no old answers are erased. Situation-explorer selections and notes also persist.
 
 The character minimum only prevents empty submissions; teachers should use the rubric for actual assessment. All module content is accessible in any order. Teacher mode reveals notes and is not a security boundary.
 
@@ -77,6 +82,11 @@ src/
     ui.tsx                # Shared forms, headings and source links
     InteractiveTools.tsx  # Concept map, decoder, scenarios and claim builder
     TeacherNotes.tsx      # Reusable lesson notes and written-work rubric
+    Pragmatics.tsx       # Situation explorer and guided module resources
+  data/
+    pragmatics.ts        # 40 original cases with contextual variants
+    moduleExtensions.ts  # Practical activities and worked examples
+    learningResources.ts # Verified sources and task-specific reading guides
   pages/
     ModulePage.tsx        # Seven module components and source/adaptation view
     CoursePages.tsx       # Methodology, glossary, references and teacher resources

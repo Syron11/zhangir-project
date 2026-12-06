@@ -1,3 +1,4 @@
+import { ModuleResources } from "../components/Pragmatics";
 import { useState } from "react";
 import {
   ChevronRight,
@@ -234,11 +235,12 @@ export function Methodology() {
           <section className="content-panel">
             <h2>Use it in an English lesson</h2>
             <p>
-              Use a complete 60–70-minute module, split it across two shorter
-              lessons, or choose a source task for a focused seminar. Learners
-              begin individually, compare interpretations in pairs and create a
-              shared product in groups of three. The assessment returns to
-              individual application and reflection.
+              Use an expanded 120–130-minute module across two or three
+              sessions, or select a source task and a practical case for a
+              focused seminar. Learners begin individually, compare
+              interpretations in pairs and create a shared product in groups of
+              three. The assessment returns to individual application and
+              reflection.
             </p>
             <p>
               Before class, review the input and vocabulary. During class, ask
@@ -344,7 +346,7 @@ export function References() {
       <PageHeading
         eyebrow="EVIDENCE & ACKNOWLEDGEMENTS"
         title="Every reference has a context."
-        description="Authentic extracts, cultural interpretation and teaching theory are kept distinct. External sources were checked on 3 December 2026; page content can change."
+        description="Authentic extracts, cultural interpretation and teaching theory are kept distinct. Original sources were checked on 3 December 2026; new practical-learning resources were checked on 6 December 2026. Page content can change."
       />
       <section className="content-panel">
         <h2>Course materials</h2>
@@ -366,8 +368,24 @@ export function References() {
             Linguocultural Approach to Foreign Language Teaching.
           </i>{" "}
           (n.d.). [Supplied assignment]. The project follows the user’s higher
-          requirement of 18 activities rather than the assignment minimum of 12.
+          minimum of 18 activities rather than the assignment minimum of 12; the
+          expanded site now contains 36 activities.
         </p>
+      </section>
+      <section className="content-panel">
+        <h2>Find resources by module</h2>
+        <p>
+          Open a module’s guide for the purpose, reading focus, linked task and
+          limits of every selected resource.
+        </p>
+        {modules.map((m) => (
+          <details key={m.id} className="module-resource-group">
+            <summary>
+              Module {m.id}: {m.topic}
+            </summary>
+            <ModuleResources m={m} />
+          </details>
+        ))}
       </section>
       <section className="content-panel">
         <h2>Authentic materials and verified supporting sources</h2>
@@ -504,6 +522,19 @@ export function TeacherResources({
                   Activity {i + 1}: {a.title}
                 </h2>
                 <p>{a.prompt}</p>
+                {a.roles &&
+                  a.roles.map((r) => (
+                    <p key={r.role}>
+                      <strong>{r.role}:</strong> {r.brief}
+                    </p>
+                  ))}
+                {a.steps && (
+                  <ol>
+                    {a.steps.map((step) => (
+                      <li key={step}>{step}</li>
+                    ))}
+                  </ol>
+                )}
                 {a.pre && (
                   <>
                     <p>{a.pre}</p>

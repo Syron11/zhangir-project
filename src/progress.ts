@@ -51,15 +51,21 @@ export function parseProgress(raw: string | null): Progress {
   }
   return p;
 }
-export function readyToComplete(p: ModuleProgress, correct: number[]): boolean {
+export function requiredAnswerKeys(activityCount: number): string[] {
+  return [
+    ...Array.from({ length: activityCount }, (_, i) => `activity-${i}`),
+    "assessment",
+    "reflection",
+  ];
+}
+export function readyToComplete(
+  p: ModuleProgress,
+  correct: number[],
+  activityCount = 3,
+): boolean {
   return (
-    [
-      "activity-0",
-      "activity-1",
-      "activity-2",
-      "assessment",
-      "reflection",
-    ].every((k) => (p.answers[k] || "").trim().length >= 20) &&
-    correct.every((a, i) => p.quiz[String(i)] === a)
+    requiredAnswerKeys(activityCount).every(
+      (k) => (p.answers[k] || "").trim().length >= 20,
+    ) && correct.every((a, i) => p.quiz[String(i)] === a)
   );
 }

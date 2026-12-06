@@ -70,10 +70,27 @@ function getRoute() {
     : "home";
 }
 
+function loadCurrentProgress(): Progress {
+  const saved = parseProgress(localStorage.getItem(STORAGE_KEY));
+  for (const m of modules) {
+    const p = saved.modules[m.id];
+    if (
+      p?.complete &&
+      !readyToComplete(
+        p,
+        m.quiz.map((q) => q.answer),
+        m.activities.length,
+      )
+    )
+      p.complete = false;
+  }
+  return saved;
+}
+
 function loadInitial() {
   try {
     return {
-      progress: parseProgress(localStorage.getItem(STORAGE_KEY)),
+      progress: loadCurrentProgress(),
       warning: "",
     };
   } catch {
@@ -122,6 +139,7 @@ function App() {
         !readyToComplete(
           next,
           modules[id - 1].quiz.map((q) => q.answer),
+          modules[id - 1].activities.length,
         )
       )
         next.complete = false;
@@ -133,6 +151,7 @@ function App() {
       readyToComplete(
         progress.modules[m.id],
         m.quiz.map((q) => q.answer),
+        m.activities.length,
       ),
   ).length;
   const percent = Math.round((count / 6) * 100);
@@ -378,7 +397,13 @@ function App() {
                 <div>
                   <PenLine />
                   <span>
-                    <strong>18 original activities</strong>
+                    <strong>
+                      {modules.reduce(
+                        (total, m) => total + m.activities.length,
+                        0,
+                      )}{" "}
+                      original activities
+                    </strong>
                     <small>Think, create and communicate</small>
                   </span>
                 </div>
@@ -435,7 +460,8 @@ function App() {
                             <span>
                               <Clock size={13} />
                               {m.duration} min
-                              <span className="small-divider" />3 activities
+                              <span className="small-divider" />
+                              {m.activities.length} activities
                             </span>
                             <span
                               className={`card-status ${done ? "is-done" : ""}`}

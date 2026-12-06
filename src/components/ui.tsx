@@ -27,6 +27,19 @@ export function Blocks({ items }: { items: Input[] }) {
         <section key={b.title}>
           <h3>{b.title}</h3>
           <p>{b.text}</p>
+          {b.examples?.map((example) => (
+            <details className="worked-example" key={example.title}>
+              <summary>Worked example: {example.title}</summary>
+              <p>
+                <strong>Situation:</strong> {example.context}
+              </p>
+              <blockquote>{example.wording}</blockquote>
+              <p>
+                <strong>Why context matters:</strong> {example.explanation}
+              </p>
+              <span className="small-note">Original teaching example</span>
+            </details>
+          ))}
         </section>
       ))}
     </div>

@@ -100,7 +100,7 @@ try {
         document.querySelector(`a[href="${sourceById(m.sourceId).url}"]`),
       );
       await clickTab("Activities");
-      assert.equal(document.querySelectorAll(".activity").length, 3);
+      assert.equal(document.querySelectorAll(".activity").length, 6);
       assert.equal(document.querySelectorAll(".reading-stages li").length, 3);
       assert.ok(screen.getByText(m.activities[0].prompt));
       await clickTab("Assessment & reflection");
@@ -120,7 +120,7 @@ try {
       screen.getByRole("button", { name: /I reviewed my work/ }).disabled,
     );
     await clickTab("Activities");
-    for (let i = 0; i < 3; i++)
+    for (let i = 0; i < modules[0].activities.length; i++)
       fireEvent.change(document.getElementById(`activity-1-${i}`), {
         target: {
           value: `Response ${i}: I interpreted the wording using contextual evidence.`,
@@ -316,6 +316,63 @@ try {
         .getAttribute("aria-selected"),
       "true",
     );
+    cleanup();
+  });
+  await test("every module has a working situation explorer, saved reasoning and guided resources", async () => {
+    cleanup();
+    await go("module/1");
+    render(React.createElement(App));
+    for (const m of modules) {
+      await go(`module/${m.id}`);
+      await clickTab("Start here");
+      assert.ok(
+        document.querySelectorAll(".worked-example").length >=
+          2 * m.input.length,
+      );
+      await clickTab("Situations & choices");
+      const selector = screen.getByLabelText("Choose a situation");
+      assert.equal(selector.options.length, m.situations.length);
+      for (const c of m.situations) {
+        fireEvent.change(selector, { target: { value: c.id } });
+        assert.ok(screen.getByText(c.context, { exact: false }));
+        fireEvent.click(
+          screen.getByRole("button", { name: c.response, exact: true }),
+        );
+        assert.ok(screen.getAllByText(c.reason, { exact: false }).length > 0);
+        fireEvent.click(
+          screen.getByRole("button", { name: "Change the setting" }),
+        );
+        assert.ok(screen.getByText(c.changedReason, { exact: false }));
+        fireEvent.change(
+          screen.getByLabelText("Your reasoning and revised response"),
+          {
+            target: {
+              value: `My interpretation of ${c.id} uses the relationship and timing.`,
+            },
+          },
+        );
+      }
+      await clickTab("Activities");
+      assert.equal(document.querySelectorAll(".role-cards").length, 3);
+      await clickTab("Module resources");
+      assert.equal(
+        document.querySelectorAll(".resource-guide").length,
+        m.resourceGuides.length,
+      );
+      for (const guide of m.resourceGuides) {
+        assert.ok(
+          document.querySelector(`a[href="${sourceById(guide.sourceId).url}"]`),
+        );
+        assert.ok(screen.getByText(guide.apply));
+      }
+      await clickTab("Situations & choices");
+      assert.match(
+        screen.getByLabelText("Your reasoning and revised response").value,
+        /relationship and timing/,
+      );
+    }
+    const saved = JSON.parse(localStorage.getItem("beyond-words:v1"));
+    assert.ok(saved.modules["5"].answers["case-professor-first-note"]);
     cleanup();
   });
 } finally {
